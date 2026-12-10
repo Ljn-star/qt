@@ -1,0 +1,9 @@
+PASS 3 个客户端同时在线，用户列表均同步为 Alice/Bob/Chen
+PASS Alice 的广播消息在三个客户端各出现 1 次
+PASS 相同 clientMessageId 的重复消息被服务端拦截，未再次广播
+PASS Bob 私聊 Chen，消息未转发给 Alice
+PASS 连续快速发送 30 条消息，三个客户端均无丢失
+PASS Chen 主动退出后，服务端与其他客户端的用户列表同步为 2 人
+PASS 客户端退出后可重新登录，用户列表恢复为 3 人
+PASS Bob 直接关闭连接模拟异常断开，服务端未崩溃并清理在线用户
+PASS 服务端关闭后重启，新客户端可重新连接并登录
